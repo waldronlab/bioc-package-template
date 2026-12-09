@@ -1,5 +1,8 @@
 # Claude Code: @claude mentions and the `claude` label, plus one automatic
 # review per pull request. See https://github.com/waldronlab/.github#claude-code-claudeyml-and-claude-reviewyml
+# The reviews already apply R package rules (no version bumps in PRs, no
+# roxygen2 noise, documented exports). For instructions particular to this
+# package, add `with: review_focus: "..."` to both jobs, with the same text.
 name: claude
 on:
   issue_comment:
@@ -26,9 +29,6 @@ jobs:
     # from repositories outside the waldronlab organization.
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-    with:
-      # Also used by `@claude review`; keep it the same as in the review job.
-      review_focus: "This is a Bioconductor package: check that exported functions are documented and that new code follows Bioconductor guidelines."
   review:
     if: github.event_name == 'pull_request'
     permissions:
@@ -38,5 +38,3 @@ jobs:
     uses: waldronlab/.github/.github/workflows/claude-review.yml@devel
     secrets:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-    with:
-      review_focus: "This is a Bioconductor package: check that exported functions are documented and that new code follows Bioconductor guidelines."
